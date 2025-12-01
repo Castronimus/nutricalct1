@@ -1,0 +1,61 @@
+-- lib/database/tables.drift
+
+-- Tabla food_cart
+CREATE TABLE food_cart (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  carbohydrates REAL NOT NULL,
+  amount REAL NOT NULL,
+  measurement TEXT NOT NULL,
+  proteins REAL NOT NULL,
+  calories REAL NOT NULL,
+  fat REAL NOT NULL
+) AS FoodCartTable;
+
+-- Tabla food_list
+CREATE TABLE food_list (
+  name TEXT NOT NULL PRIMARY KEY,
+  amount REAL NOT NULL,
+  measurement TEXT NOT NULL,
+  equals_to_this_carb REAL NOT NULL,
+  equals_to_this_prot REAL NOT NULL,
+  equals_to_this_calo REAL NOT NULL,
+  equals_to_this_fat REAL NOT NULL,
+  type_of_food TEXT NOT NULL,
+  one_cup REAL,     
+  one_unit REAL,
+  one_pack REAL
+) AS FoodListTable;
+
+-- Tabla dates
+-- Le agrego un id AUTOINCREMENT como PK para que Drift trabaje más cómodo
+CREATE TABLE dates (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,
+  time TEXT NOT NULL,
+  foods TEXT NOT NULL,
+  carbohydrates REAL NOT NULL,
+  proteins REAL NOT NULL,
+  calories REAL NOT NULL,
+  fat REAL NOT NULL
+) AS DatesTable;
+
+--Tabla user
+CREATE TABLE user (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  photo TEXT,
+  ratio REAL,
+  sensibility REAL
+) AS UserTable;
+
+-- Tabla de recordatorios de insulina
+CREATE TABLE insulin_reminders (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  hour INTEGER NOT NULL,
+  minute INTEGER NOT NULL,
+  enabled BOOLEAN NOT NULL DEFAULT 1,
+  insulin_type TEXT NOT NULL,    -- ej: rapida, basal, correccion, otra
+  dose REAL                      -- dosis sugerida (puede ser null)
+) AS InsulinRemindersTable;
